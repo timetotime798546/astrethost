@@ -1,0 +1,267 @@
+package com.smartshop.stockmanager.ui;
+
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.Spinner;
+import android.widget.TextView;
+
+import com.smartshop.stockmanager.R;
+import com.smartshop.stockmanager.license.TrialActivationManager;
+import com.smartshop.stockmanager.model.AppSettings;
+import com.smartshop.stockmanager.util.BrandingManager;
+import com.smartshop.stockmanager.util.LauncherAliasHelper;
+import com.smartshop.stockmanager.util.LocaleHelper;
+
+public class SettingsActivity extends BaseActivity {
+
+    private EditText etShopName, etShopPhone, etShopAddress, etCurrencySymbol, etSettingsAppName;
+    private ImageView ivSettingsBrandLogo;
+    private TextView tvSettingsBrandName, tvSettingsLauncherStyle, tvSettingsLicenseStatus;
+    private Button btnOpenActivation;
+    private Spinner spLanguage, spBusinessPreset;
+
+    private static final String[] PRESETS = new String[]{
+            "General", "Kirana Store", "Mobile Shop", "Medical Store",
+            "Hardware Shop", "Electronics Shop", "Clothing Store", "Wholesale Business"
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings);
+
+        findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        etShopName = findViewById(R.id.etShopName);
+        etShopPhone = findViewById(R.id.etShopPhone);
+        etShopAddress = findViewById(R.id.etShopAddress);
+        etCurrencySymbol = findViewById(R.id.etCurrencySymbol);
+        spLanguage = findViewById(R.id.spLanguage);
+        spBusinessPreset = findViewById(R.id.spBusinessPreset);
+
+        ivSettingsBrandLogo = findViewById(R.id.ivSettingsBrandLogo);
+        tvSettingsBrandName = findViewById(R.id.tvSettingsBrandName);
+        tvSettingsLauncherStyle = findViewById(R.id.tvSettingsLauncherStyle);
+        tvSettingsLicenseStatus = findViewById(R.id.tvSettingsLicenseStatus);
+        btnOpenActivation = findViewById(R.id.btnOpenActivation);
+        etSettingsAppName = findViewById(R.id.etSettingsAppName);
+
+        TextView lblLicenseTitle = findViewById(R.id.lblLicenseStatusTitle);
+        lblLicenseTitle.setText(t("लाइसेंस और एक्टिवेशन (License)", "License & Activation"));
+        btnOpenActivation.setText(t("लाइफटाइम एक्टिवेट करें (₹1,500)", "Activate Lifetime License (₹1,500)"));
+        btnOpenActivation.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, ActivationActivity.class));
+            }
+        });
+
+        TextView tvSettingsTitle = findViewById(R.id.tvSettingsTitle);
+        tvSettingsTitle.setText(BrandingManager.getAppName(this) + " · " + t("सेटिंग्स", "Settings"));
+
+        TextView lblBrandTitle = findViewById(R.id.lblShopAppCustomization);
+        lblBrandTitle.setText(t("दुकान ऐप कस्टमाइज़ेशन (Shop App Customization)", "Shop App Customization"));
+        etSettingsAppName.setHint(t("ऐप का नाम बदलें (Edit App Name)", "Edit App Name"));
+
+        Button btnChangeLogo = findViewById(R.id.btnChangeAppLogo);
+        btnChangeLogo.setText(t("ऐप लोगो बदलें (Change Logo)", "Change App Logo"));
+        btnChangeLogo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(SettingsActivity.this, ShopBrandingActivity.class);
+                i.putExtra("open_picker", true);
+                String draft = etSettingsAppName.getText().toString().trim();
+                if (draft.length() > 0) {
+                    i.putExtra("draft_app_name", draft);
+                }
+                startActivity(i);
+            }
+        });
+
+        Button btnPreviewBranding = findViewById(R.id.btnPreviewBranding);
+        btnPreviewBranding.setText(t("ब्रांडिंग प्रीव्यू (Preview)", "Preview App Branding"));
+        btnPreviewBranding.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(SettingsActivity.this, ShopBrandingActivity.class);
+                i.putExtra("scroll_preview", true);
+                String draft = etSettingsAppName.getText().toString().trim();
+                if (draft.length() > 0) {
+                    i.putExtra("draft_app_name", draft);
+                }
+                startActivity(i);
+            }
+        });
+
+        Button btnSaveBrandingQuick = findViewById(R.id.btnSaveBrandingQuick);
+        btnSaveBrandingQuick.setText(t("ब्रांडिंग सहेजें (Save Branding)", "Save Branding"));
+        btnSaveBrandingQuick.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String entered = etSettingsAppName.getText().toString().trim();
+                if (entered.length() == 0) {
+                    etSettingsAppName.setError(t("ऐप का नाम खाली नहीं हो सकता", "App name cannot be empty"));
+                    etSettingsAppName.requestFocus();
+                    showToast(t("कृपया ऐप का नाम लिखें", "Please enter an app name"));
+                    return;
+                }
+                BrandingManager.saveAppName(SettingsActivity.this, entered);
+                bindBrandingPreview();
+                showToast(t("ऐप नाम व ब्रांडिंग सहेजी गई", "App branding saved"));
+            }
+        });
+
+        Button btnFields = findViewById(R.id.btnManageCustomFields);
+        btnFields.setText(t("कस्टम फ़ील्ड प्रबंधित करें (Manage Custom Fields)", "Manage Custom Fields"));
+        btnFields.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, ManageCustomFieldsActivity.class));
+            }
+        });
+
+        Button btnMods = findViewById(R.id.btnManageModules);
+        btnMods.setText(t("मॉड्यूल प्रबंधित करें (Manage Modules)", "Manage Modules"));
+        btnMods.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, ManageModulesActivity.class));
+            }
+        });
+
+        Button btnBackup = findViewById(R.id.btnBackupRestore);
+        btnBackup.setText(t("बैकअप और रिस्टोर (ZIP Backup)", "Backup & Restore (ZIP)"));
+        btnBackup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, BackupRestoreActivity.class));
+            }
+        });
+
+        String[] langs = new String[]{"हिन्दी (Hindi - Default)", "English"};
+        ArrayAdapter<String> langAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, langs);
+        langAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spLanguage.setAdapter(langAdapter);
+
+        ArrayAdapter<String> presetAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, PRESETS);
+        presetAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spBusinessPreset.setAdapter(presetAdapter);
+
+        TextView tvPresetDesc = findViewById(R.id.tvPresetDesc);
+        tvPresetDesc.setText(t("अपने व्यापार के अनुसार तैयार कस्टम फ़ील्ड जोड़ें (मौजूदा डेटा सुरक्षित रहेगा):",
+                "Add ready-made custom fields for your business type (keeps existing data safe):"));
+
+        bindValues();
+
+        findViewById(R.id.btnSaveShopProfile).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AppSettings s = new AppSettings();
+                s.shopName = etShopName.getText().toString().trim();
+                if (s.shopName.length() == 0) s.shopName = "मेरा स्मार्ट शॉप";
+                s.shopPhone = etShopPhone.getText().toString().trim();
+                s.shopAddress = etShopAddress.getText().toString().trim();
+                s.currencySymbol = etCurrencySymbol.getText().toString().trim();
+                if (s.currencySymbol.length() == 0) s.currencySymbol = "₹";
+                s.language = spLanguage.getSelectedItemPosition() == 1 ? "en" : "hi";
+                s.businessType = spBusinessPreset.getSelectedItem().toString();
+                repo.saveAppSettings(s);
+                LocaleHelper.applyLocale(SettingsActivity.this, s.language);
+                showToast(t("सेटिंग्स सहेजी गईं", "Settings saved"));
+                recreate();
+            }
+        });
+
+        findViewById(R.id.btnApplyPreset).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                final String chosen = spBusinessPreset.getSelectedItem().toString();
+                confirmAction(t("बिजनेस टेम्पलेट जोड़ें", "Apply Business Preset"),
+                        t("क्या आप " + chosen + " के कस्टम फ़ील्ड जोड़ना चाहते हैं?",
+                                "Add custom fields for " + chosen + "?"),
+                        new Runnable() {
+                            @Override
+                            public void run() {
+                                repo.applyBusinessPreset(chosen);
+                                showToast(t("कस्टम फ़ील्ड जोड़े गए", "Preset fields added"));
+                            }
+                        });
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        bindBrandingPreview();
+    }
+
+    @Override
+    protected void onTrialStateUpdated(boolean lifetimeActivated, long remainingMs) {
+        if (tvSettingsLicenseStatus == null || btnOpenActivation == null) {
+            return;
+        }
+        if (lifetimeActivated) {
+            tvSettingsLicenseStatus.setText(t(
+                    "लाइफटाइम पूर्ण संस्करण सक्रिय (LIFETIME FULL VERSION ACTIVATED)",
+                    "LIFETIME FULL VERSION ACTIVATED"));
+            tvSettingsLicenseStatus.setTextColor(getResources().getColor(R.color.jama_green));
+            btnOpenActivation.setVisibility(View.GONE);
+        } else {
+            String formatted = TrialActivationManager.formatCountdown(remainingMs);
+            tvSettingsLicenseStatus.setText(t(
+                    "15-मिनट मुफ़्त ट्रायल सक्रिय · शेष समय: " + formatted,
+                    "15-Minute Free Trial Active · Remaining: " + formatted));
+            tvSettingsLicenseStatus.setTextColor(getResources().getColor(R.color.warning_text));
+            btnOpenActivation.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void bindBrandingPreview() {
+        String customAppName = BrandingManager.getAppName(this);
+        TextView tvSettingsTitle = findViewById(R.id.tvSettingsTitle);
+        tvSettingsTitle.setText(customAppName + " · " + t("सेटिंग्स", "Settings"));
+
+        tvSettingsBrandName.setText(customAppName);
+        etSettingsAppName.setText(customAppName);
+        etSettingsAppName.setError(null);
+
+        Bitmap logo = BrandingManager.loadLogoBitmap(this);
+        if (logo != null) {
+            ivSettingsBrandLogo.setImageBitmap(logo);
+        } else {
+            ivSettingsBrandLogo.setImageResource(R.drawable.ic_launcher_vector);
+        }
+
+        LauncherAliasHelper.AliasOption opt = LauncherAliasHelper.findAlias(
+                BrandingManager.getSavedAlias(this));
+        tvSettingsLauncherStyle.setText(
+                t("लॉन्चर स्टाइल: ", "Launcher: ") + getString(opt.labelResId));
+    }
+
+    private void bindValues() {
+        etShopName.setText(appSettings.shopName);
+        etShopPhone.setText(appSettings.shopPhone);
+        etShopAddress.setText(appSettings.shopAddress);
+        etCurrencySymbol.setText(appSettings.currencySymbol);
+        spLanguage.setSelection("en".equals(LocaleHelper.getLanguage(this)) ? 1 : 0);
+        for (int i = 0; i < PRESETS.length; i++) {
+            if (PRESETS[i].equalsIgnoreCase(appSettings.businessType)) {
+                spBusinessPreset.setSelection(i);
+                break;
+            }
+        }
+        bindBrandingPreview();
+    }
+}
