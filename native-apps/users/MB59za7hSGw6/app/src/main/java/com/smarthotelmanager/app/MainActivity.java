@@ -213,7 +213,7 @@ public class MainActivity extends Activity {
         LinearLayout headerRow = createHorizontalRow();
         TextView title = new TextView(this);
         title.setText("Room Management");
-        title.setTextSize(18sp);
+        title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         title.setTextColor(Color.parseColor("#1A365D"));
         title.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -250,7 +250,7 @@ public class MainActivity extends Activity {
 
                 TextView tvNum = new TextView(this);
                 tvNum.setText("Room " + roomNum + " (" + type + ")");
-                tvNum.setTextSize(16sp);
+                tvNum.setTextSize(16);
                 tvNum.setTypeface(null, Typeface.BOLD);
 
                 TextView tvPrice = new TextView(this);
@@ -270,7 +270,7 @@ public class MainActivity extends Activity {
 
                 Button btnEdit = new Button(this);
                 btnEdit.setText("Edit");
-                btnEdit.setTextSize(12sp);
+                btnEdit.setTextSize(12);
                 btnEdit.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -280,7 +280,7 @@ public class MainActivity extends Activity {
 
                 Button btnDelete = new Button(this);
                 btnDelete.setText("Delete");
-                btnDelete.setTextSize(12sp);
+                btnDelete.setTextSize(12);
                 btnDelete.setTextColor(Color.RED);
                 btnDelete.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -623,7 +623,7 @@ public class MainActivity extends Activity {
         spinnerPaymentMethod.setAdapter(methodAdapter);
 
         final TextView tvCalculationSummary = new TextView(this);
-        tvCalculationSummary.setTextSize(14sp);
+        tvCalculationSummary.setTextSize(14);
         tvCalculationSummary.setPadding(0, 12, 0, 12);
         tvCalculationSummary.setTypeface(null, Typeface.BOLD);
         tvCalculationSummary.setTextColor(Color.parseColor("#1A365D"));
@@ -726,7 +726,7 @@ public class MainActivity extends Activity {
 
                 TextView tvName = new TextView(this);
                 tvName.setText(name);
-                tvName.setTextSize(16sp);
+                tvName.setTextSize(16);
                 tvName.setTypeface(null, Typeface.BOLD);
 
                 TextView tvDetails = new TextView(this);
@@ -735,7 +735,7 @@ public class MainActivity extends Activity {
 
                 Button btnHistory = new Button(this);
                 btnHistory.setText("View Booking History");
-                btnHistory.setTextSize(12sp);
+                btnHistory.setTextSize(12);
                 btnHistory.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -798,8 +798,9 @@ public class MainActivity extends Activity {
         LinearLayout headerRow = createHorizontalRow();
         TextView title = new TextView(this);
         title.setText("Staff Management");
-        title.setTextSize(18sp);
+        title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
+        title.setTextColor(Color.parseColor("#1A365D"));
         title.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
         Button btnAddStaff = new Button(this);
@@ -836,7 +837,7 @@ public class MainActivity extends Activity {
 
                 TextView tvName = new TextView(this);
                 tvName.setText(name + " (" + role + ")");
-                tvName.setTextSize(16sp);
+                tvName.setTextSize(16);
                 tvName.setTypeface(null, Typeface.BOLD);
 
                 TextView tvInfo = new TextView(this);
@@ -844,7 +845,7 @@ public class MainActivity extends Activity {
 
                 Button btnPay = new Button(this);
                 btnPay.setText("Record Salary Payout");
-                btnPay.setTextSize(12sp);
+                btnPay.setTextSize(12);
                 btnPay.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -960,7 +961,7 @@ public class MainActivity extends Activity {
         card.setPadding(24, 24, 24, 24);
 
         TextView tvRep = new TextView(this);
-        tvRep.setTextSize(15sp);
+        tvRep.setTextSize(15);
         tvRep.setText("• Today's Revenue: " + currencySymbol + String.format(Locale.getDefault(), "%.2f", todayRevenue) + "\n\n" +
                 "• Monthly Revenue: " + currencySymbol + String.format(Locale.getDefault(), "%.2f", monthlyRevenue) + "\n\n" +
                 "• Lifetime Bookings Processed: " + totalBookings + "\n\n" +
@@ -1207,7 +1208,7 @@ public class MainActivity extends Activity {
     private TextView createSectionHeader(String text) {
         TextView tv = new TextView(this);
         tv.setText(text);
-        tv.setTextSize(16sp);
+        tv.setTextSize(16);
         tv.setTypeface(null, Typeface.BOLD);
         tv.setTextColor(Color.parseColor("#1A365D"));
         tv.setPadding(0, 16, 0, 12);
@@ -1217,7 +1218,7 @@ public class MainActivity extends Activity {
     private TextView createLabel(String text) {
         TextView tv = new TextView(this);
         tv.setText(text);
-        tv.setTextSize(12sp);
+        tv.setTextSize(12);
         tv.setTextColor(Color.parseColor("#718096"));
         tv.setPadding(0, 8, 0, 2);
         return tv;
@@ -1241,13 +1242,13 @@ public class MainActivity extends Activity {
 
         TextView tvVal = new TextView(this);
         tvVal.setText(value);
-        tvVal.setTextSize(20sp);
+        tvVal.setTextSize(20);
         tvVal.setTypeface(null, Typeface.BOLD);
         tvVal.setTextColor(Color.parseColor(colorHex));
 
         TextView tvLbl = new TextView(this);
         tvLbl.setText(label);
-        tvLbl.setTextSize(12sp);
+        tvLbl.setTextSize(12);
         tvLbl.setTextColor(Color.parseColor("#718096"));
 
         card.addView(tvVal);
@@ -1286,7 +1287,7 @@ public class MainActivity extends Activity {
 
         TextView tvSub = new TextView(this);
         tvSub.setText(phone + " | " + date);
-        tvSub.setTextSize(11sp);
+        tvSub.setTextSize(11);
         tvSub.setTextColor(Color.parseColor("#718096"));
 
         left.addView(tvTitle);
@@ -1294,7 +1295,7 @@ public class MainActivity extends Activity {
 
         TextView tvBadge = new TextView(this);
         tvBadge.setText(status);
-        tvBadge.setTextSize(11sp);
+        tvBadge.setTextSize(11);
         tvBadge.setTypeface(null, Typeface.BOLD);
         tvBadge.setPadding(8, 4, 8, 4);
         if (status.equalsIgnoreCase("CheckedIn")) {

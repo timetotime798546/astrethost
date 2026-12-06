@@ -2,86 +2,92 @@
   "steps": [
     {
       "step": 1,
-      "title": "Initialize App Environment",
-      "description": "Configure Android SDK compile level 34, Temurin 17, and Gradle 8.5 target project structures.",
-      "files": ["app/build.gradle", "app-meta.json", "api_schema.json", "admin_setting_schema.json"],
+      "title": "Analyze Build Error Log",
+      "description": "Identify Java syntax errors caused by invalid sp suffixes in setTextSize method parameters.",
+      "files": [
+        "app/src/main/java/com/smarthotelmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 2,
-      "title": "Configure Manifest and Permissions",
-      "description": "Declare core permissions and main activity entry points in AndroidManifest.xml.",
-      "files": ["app/src/main/AndroidManifest.xml"],
+      "title": "Fix Room Management Layout Text Sizes",
+      "description": "Convert invalid setTextSize(18sp), setTextSize(16sp), and setTextSize(12sp) calls to valid numeric float/int parameters in showRoomsView.",
+      "files": [
+        "app/src/main/java/com/smarthotelmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 3,
-      "title": "Create Color Scheme and Styling Resources",
-      "description": "Design modern material theme palette including primary navy, emerald green, and warning accent shades.",
-      "files": ["app/src/main/res/values/colors.xml", "app/src/main/res/values/styles.xml", "app/src/main/res/values/strings.xml"],
+      "title": "Fix Check-Out Summary Text Sizes",
+      "description": "Update setTextSize call for calculation summary view in renderCheckOutCalculationForm.",
+      "files": [
+        "app/src/main/java/com/smarthotelmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 4,
-      "title": "Build SQLite Offline Database Helper",
-      "description": "Implement local database manager to store rooms, customers, bookings, staff records, and hotel settings.",
-      "files": ["app/src/main/java/com/smarthotelmanager/app/DatabaseHelper.java"],
+      "title": "Fix Customer Directory Text Sizes",
+      "description": "Update setTextSize calls in showCustomersView for customer names and history buttons.",
+      "files": [
+        "app/src/main/java/com/smarthotelmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 5,
-      "title": "Design Dashboard UI Layout",
-      "description": "Construct scrollable dashboard with statistical cards for revenue, total rooms, occupied, and check-in metrics.",
-      "files": ["app/src/main/res/layout/activity_main.xml"],
+      "title": "Fix Staff Management Text Sizes",
+      "description": "Update setTextSize parameters in showStaffView for headers, staff names, and payout buttons.",
+      "files": [
+        "app/src/main/java/com/smarthotelmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 6,
-      "title": "Implement Main Activity Navigation & Core Logic",
-      "description": "Integrate section switches for Dashboard, Rooms, Check-In, Check-Out, Customers, Staff, Reports, and Settings.",
-      "files": ["app/src/main/java/com/smarthotelmanager/app/MainActivity.java"],
+      "title": "Fix Reports View Text Sizes",
+      "description": "Update setTextSize call in showReportsView for summary metrics text.",
+      "files": [
+        "app/src/main/java/com/smarthotelmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 7,
-      "title": "Implement Room Management Engine",
-      "description": "Build dynamic dialogs and persistence for adding, updating, deleting, and tracking hotel room statuses.",
-      "files": ["app/src/main/java/com/smarthotelmanager/app/MainActivity.java"],
+      "title": "Fix Dynamic Component Helper Text Sizes",
+      "description": "Clean up setTextSize calls in createSectionHeader, createLabel, createMetricCard, and createBookingListItem.",
+      "files": [
+        "app/src/main/java/com/smarthotelmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 8,
-      "title": "Implement Check-In and Check-Out Operations",
-      "description": "Develop full stay duration calculation, extra service charges calculation, advance deductions, and room status updates.",
-      "files": ["app/src/main/java/com/smarthotelmanager/app/MainActivity.java"],
+      "title": "Verify Java 8 Compatibility",
+      "description": "Ensure code strictly adheres to Java 8 without lambdas or invalid syntax.",
+      "files": [
+        "app/src/main/java/com/smarthotelmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 9,
-      "title": "Implement Professional Billing and Receipt Share",
-      "description": "Create formatted printable text receipts and WhatsApp share intents for booking confirmations and checkouts.",
-      "files": ["app/src/main/java/com/smarthotelmanager/app/MainActivity.java"],
+      "title": "Validate Database and Navigation Integration",
+      "description": "Confirm all navigation tabs, SQLite helper calls, and invoice creation logic remain intact.",
+      "files": [
+        "app/src/main/java/com/smarthotelmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 10,
-      "title": "Implement Staff Management and Salary System",
-      "description": "Provide staff profiling, monthly compensation records, and pending payout tracking.",
-      "files": ["app/src/main/java/com/smarthotelmanager/app/MainActivity.java"],
-      "status": "pending"
-    },
-    {
-      "step": 11,
-      "title": "Implement Offline Backup and Restore Module",
-      "description": "Add database JSON export/import capability to ensure complete offline safety and data portability.",
-      "files": ["app/src/main/java/com/smarthotelmanager/app/MainActivity.java"],
-      "status": "pending"
-    },
-    {
-      "step": 12,
       "title": "Building Smart Hotel Manager",
-      "description": "Assemble and verify offline release APK.",
-      "files": ["app/build.gradle"],
+      "description": "Compile and assemble the release APK.",
+      "files": [
+        "app/build.gradle"
+      ],
       "status": "pending"
     }
   ]
