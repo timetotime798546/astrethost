@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F1F5F9">
+
+    <!-- Header Bar -->
+    <LinearLayout
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#0F172A"
+        android:orientation="horizontal"
+        android:paddingLeft="20dp"
+        android:paddingTop="18dp"
+        android:paddingRight="20dp"
+        android:paddingBottom="18dp"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvHeaderHotelName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Smart Hotel Manager"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginLeft="8dp"
+                    android:background="#10B981" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvHeaderSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Offline Hotel Operations &amp; Billing"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnQuickCheckIn"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="#10B981"
+            android:text="+ Check-In"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Horizontal Scroll Navigation Menu Bar -->
+    <HorizontalScrollView
+        android:id="@+id/navScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/navLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp">
+
+            <Button
+                android:id="@+id/navDashboard"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Dashboard"
+                android:textSize="12sp"
+                android:textColor="#2563EB"
+                android:layout_marginRight="6dp"
+                style="?android:attr/borderlessButtonStyle" />
+
+            <Button
+                android:id="@+id/navRooms"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Rooms"
+                android:textSize="12sp"
+                android:textColor="#64748B"
+                android:layout_marginRight="6dp"
+                style="?android:attr/borderlessButtonStyle" />
+
+            <Button
+                android:id="@+id/navCheckIn"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Check-In"
+                android:textSize="12sp"
+                android:textColor="#64748B"
+                android:layout_marginRight="6dp"
+                style="?android:attr/borderlessButtonStyle" />
+
+            <Button
+                android:id="@+id/navCheckOut"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Check-Out"
+                android:textSize="12sp"
+                android:textColor="#64748B"
+                android:layout_marginRight="6dp"
+                style="?android:attr/borderlessButtonStyle" />
+
+            <Button
+                android:id="@+id/navCustomers"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Customers"
+                android:textSize="12sp"
+                android:textColor="#64748B"
+                android:layout_marginRight="6dp"
+                style="?android:attr/borderlessButtonStyle" />
+
+            <Button
+                android:id="@+id/navStaff"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Staff"
+                android:textSize="12sp"
+                android:textColor="#64748B"
+                android:layout_marginRight="6dp"
+                style="?android:attr/borderlessButtonStyle" />
+
+            <Button
+                android:id="@+id/navReports"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Reports"
+                android:textSize="12sp"
+                android:textColor="#64748B"
+                android:layout_marginRight="6dp"
+                style="?android:attr/borderlessButtonStyle" />
+
+            <Button
+                android:id="@+id/navSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Settings"
+                android:textSize="12sp"
+                android:textColor="#64748B"
+                style="?android:attr/borderlessButtonStyle" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Main Dynamic Content Scroll Container -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/contentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <!-- Dynamic UI loaded in Java -->
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
