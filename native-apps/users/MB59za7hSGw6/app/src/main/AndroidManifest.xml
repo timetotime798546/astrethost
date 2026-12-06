@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.krishnaflower.app">
+
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".KrishnaFlowerApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Krishna Flower"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KrishnaFlower">
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.krishnaflower.app.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true"
+            android:label="Krishna Flower"
+            android:theme="@style/Theme.KrishnaFlower.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:label="Krishna Flower"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name=".ui.NewBillActivity"
+            android:exported="false"
+            android:label="Krishna Flower"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.BillPreviewActivity"
+            android:exported="false"
+            android:label="Krishna Flower" />
+
+        <activity
+            android:name=".ui.CustomersActivity"
+            android:exported="false"
+            android:label="Krishna Flower" />
+
+        <activity
+            android:name=".ui.CustomerDetailActivity"
+            android:exported="false"
+            android:label="Krishna Flower" />
+
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:label="Krishna Flower"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.ActivationActivity"
+            android:exported="false"
+            android:label="Krishna Flower"
+            android:windowSoftInputMode="adjustResize" />
+
+    </application>
+
+</manifest>
