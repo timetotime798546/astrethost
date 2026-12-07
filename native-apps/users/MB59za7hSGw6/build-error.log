@@ -20,8 +20,8 @@ ASTRETHOST BUILD ERROR LOG
 ==================================================
 App Name: MCQ Slide Creator
 App ID: app_6b165cf244984
-Build ID: 47770350763
-Time: 2026-12-07 02:17:01
+Build ID: 47771047202
+Time: 2026-12-07 02:22:12
 ==================================================
 
 ==================================================
@@ -31,8 +31,8 @@ Method: File reference + extension + error keyword + context
 Context before match: 8 lines
 Context after match: 12 lines
 Maximum extracted characters: 30000
-Original log characters: 276282
-Extracted error characters: 20282
+Original log characters: 276324
+Extracted error characters: 20300
 File references detected: 63
 ==================================================
 
@@ -45,7 +45,7 @@ token: ***
 
 Resolved Java 17.0.21+2 from tool-cache
 Setting Java 17.0.21+2 as the default
-(node:3035) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(node:2201) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 Creating toolchains.xml for JDK version 17 from temurin
 Writing to /home/runner/.m2/toolchains.xml
@@ -74,7 +74,7 @@ Pkg.Desc=Android SDK Command-line Tools
 
 Wrong version in preinstalled sdkmanager
 Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip
-[command]/usr/bin/unzip -o -q /home/runner/work/_temp/c2a2ddac-50b0-441e-9cf2-36cc1c9cec04
+[command]/usr/bin/unzip -o -q /home/runner/work/_temp/39eb5e58-3698-46dd-9789-2f706f6296e1
 Accepting Android SDK licenses
 [command]/usr/local/lib/android/sdk/cmdline-tools/22.0/bin/sdkmanager --licenses
 WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Use Android CLI instead.
@@ -192,6 +192,7 @@ PROJECT FILES
 ./app-meta.json
 ./app/build.gradle
 ./app/proguard-rules.pro
+./build-error.log
 ./build-steps.json
 ./build.gradle
 ./local.properties
@@ -214,8 +215,8 @@ Warning: SDK processing. This version only understands SDK XML versions up to 3 
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:javaPreCompileRelease
-> Task :app:checkReleaseAarMetadata
 > Task :app:generateReleaseResValues
+> Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
@@ -234,15 +235,18 @@ Warning: SDK processing. This version only understands SDK XML versions up to 3 
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseArtProfile
-> Task :app:mergeReleaseShaders
 > Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets
 > Task :app:mergeExtDexRelease
-> Task :app:processReleaseResources
+> Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:mergeReleaseJavaResource
 
 > Task :app:compileReleaseJavaWithJavac
 Note: /home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/mcqslidecreator/app/SlidePreviewView.java uses or overrides a deprecated API.
@@ -252,13 +256,10 @@ Note: Recompile with -Xlint:deprecation for details.
 Generating lint files for backported methods only (compile API B)
 
 > Task :app:dexBuilderRelease
-> Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:mergeReleaseGlobalSynthetics
 > Task :app:mergeDexRelease
-> Task :app:compileReleaseArtProfile
-> Task :app:mergeReleaseJavaResource
-> Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
+> Task :app:compileReleaseArtProfile
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
@@ -287,7 +288,7 @@ Generating lint files for backported methods only (compile API B)
 [36;1mecho "apk_path=$APK_TARGET" >> "$GITHUB_OUTPUT"[0m
 Original Name: MCQ Slide Creator
 Saved As: MCQ_Slide_Creator.apk
--rw-r--r-- 1 runner runner 169K Dec  7 07:16 native-apps/users/MB59za7hSGw6/app/build/outputs/apk/release/MCQ_Slide_Creator.apk
+-rw-r--r-- 1 runner runner 169K Dec  7 07:21 native-apps/users/MB59za7hSGw6/app/build/outputs/apk/release/MCQ_Slide_Creator.apk
 
 name: MB59za7hSGw6-MCQ_Slide_Creator.apk
 path: native-apps/users/MB59za7hSGw6/app/build/outputs/apk/release/MCQ_Slide_Creator.apk
@@ -296,7 +297,7 @@ compression-level: 6
 overwrite: false
 include-hidden-files: false
 
-(node:4036) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(node:3193) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 With the provided path, there will be 1 file uploaded
 [36;1mSTORAGE_REPO="timetotime798546/apk-storage"[0m
 [36;1m# ------------------------------------------[0m
@@ -372,13 +373,13 @@ apk-MB59za7hSGw6-app_6b165cf244984
 Getting GitHub release information...
 
 Release ID:
-471931953
+471935868
 
 APK asset URL:
-https://api.github.com/repos/timetotime798546/apk-storage/releases/assets/844366975
+https://api.github.com/repos/timetotime798546/apk-storage/releases/assets/844383088
 
 Download URL created:
-https://astrethost-apk-storage.cloudappbuild7292.workers.dev/download?user_id=MB59za7hSGw6&asset=https%3A%2F%2Fapi.github.com%2Frepos%2Ftimetotime798546%2Fapk-storage%2Freleases%2Fassets%2F844366975&name=MCQ_Slide_Creator.apk&storage_owner=timetotime798546
+https://astrethost-apk-storage.cloudappbuild7292.workers.dev/download?user_id=MB59za7hSGw6&asset=https%3A%2F%2Fapi.github.com%2Frepos%2Ftimetotime798546%2Fapk-storage%2Freleases%2Fassets%2F844383088&name=MCQ_Slide_Creator.apk&storage_owner=timetotime798546
 
 Checking existing user apps-info.json...
 Existing file found.
@@ -394,7 +395,7 @@ UPDATED USER APPS INFO
 "app_name": "Slice Master",
 "package_name": "com.slicemaster.app",
 "status": "success",
-"apk_ready_at": "2026-12-07 07:16:42"
+"apk_ready_at": "2026-12-07 07:21:52"
 }
 ]
 
@@ -402,7 +403,7 @@ Getting existing GitHub file SHA...
 
 Uploading metadata to GitHub...
 Updating existing:
-/home/runner/work/_temp/0031c06d-3534-467a-affd-2a58396a4239.sh: line 290: /usr/bin/gh: Argument list too long
+/home/runner/work/_temp/accdb7e8-0fce-4d1c-9a58-bcffb92fb25f.sh: line 290: /usr/bin/gh: Argument list too long
 Process completed with exit code 126.
 
 [36;1mrm -f gradle-8.5-bin.zip[0m

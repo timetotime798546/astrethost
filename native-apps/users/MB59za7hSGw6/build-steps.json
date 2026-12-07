@@ -2,85 +2,110 @@
   "steps": [
     {
       "step": 1,
-      "title": "Initialize Android MCQ Slide Project",
-      "description": "Setting up project structure and fixed build environment configuration.",
-      "files": ["app/build.gradle", "app-meta.json"],
+      "title": "Initialize Android Project Structure",
+      "description": "Setting up build environment, target SDKs, dependencies, and metadata configuration.",
+      "files": [
+        "app/build.gradle",
+        "app-meta.json"
+      ],
       "status": "pending"
     },
     {
       "step": 2,
       "title": "Configure Manifest and Custom File Provider",
-      "description": "Registering activities, permissions, and custom ContentProvider for PDF file sharing.",
-      "files": ["app/src/main/AndroidManifest.xml", "app/src/main/java/com/mcqslidecreator/app/MCQFileProvider.java"],
+      "description": "Declaring project permissions, main launcher activity, and ContentProvider for PDF document sharing.",
+      "files": [
+        "app/src/main/AndroidManifest.xml",
+        "app/src/main/java/com/mcqslidecreator/app/MCQFileProvider.java"
+      ],
       "status": "pending"
     },
     {
       "step": 3,
       "title": "Create Backend and Admin Settings Schema",
-      "description": "Generating mandatory api_schema and admin_setting_schema JSON files.",
-      "files": ["api_schema.json", "admin_setting_schema.json"],
+      "description": "Defining mandatory project API schemas and admin setting parameters.",
+      "files": [
+        "api_schema.json",
+        "admin_setting_schema.json"
+      ],
       "status": "pending"
     },
     {
       "step": 4,
       "title": "Define MCQ Slide Data Models",
-      "description": "Implementing SlidePage data class representing single-question slide content.",
-      "files": ["app/src/main/java/com/mcqslidecreator/app/SlidePage.java"],
+      "description": "Implementing data class representing single question slides with header, options, and answer indices.",
+      "files": [
+        "app/src/main/java/com/mcqslidecreator/app/SlidePage.java"
+      ],
       "status": "pending"
     },
     {
       "step": 5,
       "title": "Implement Slide Templates System",
-      "description": "Creating pre-designed 16:9 color themes (Light Minimalist, Navy Educational, Emerald Exam, Crimson Classroom, Sunset Modern).",
-      "files": ["app/src/main/java/com/mcqslidecreator/app/SlideTemplate.java"],
+      "description": "Creating pre-designed 16:9 color themes including Light Minimalist, Navy Educational, and Emerald Exam styles.",
+      "files": [
+        "app/src/main/java/com/mcqslidecreator/app/SlideTemplate.java"
+      ],
       "status": "pending"
     },
     {
       "step": 6,
       "title": "Build Live 16:9 Slide Preview Canvas",
-      "description": "Creating native custom View with exact 16:9 landscape aspect ratio rendering, multi-line Unicode typography, header pills, and option cards.",
-      "files": ["app/src/main/java/com/mcqslidecreator/app/SlidePreviewView.java"],
+      "description": "Creating native custom View with exact 16:9 landscape aspect ratio rendering, multi-line Unicode typography, and option cards.",
+      "files": [
+        "app/src/main/java/com/mcqslidecreator/app/SlidePreviewView.java"
+      ],
       "status": "pending"
     },
     {
       "step": 7,
-      "title": "Develop Multi-Page 16:9 Vector PDF Generator",
-      "description": "Using android.graphics.pdf.PdfDocument to compile slides into 1920x1080 landscape PDF pages.",
-      "files": ["app/src/main/java/com/mcqslidecreator/app/PdfGenerator.java"],
+      "title": "Develop Vector PDF Document Generator",
+      "description": "Utilizing android.graphics.pdf.PdfDocument to assemble slides into 1920x1080 landscape presentation PDF pages.",
+      "files": [
+        "app/src/main/java/com/mcqslidecreator/app/PdfGenerator.java"
+      ],
       "status": "pending"
     },
     {
       "step": 8,
-      "title": "Design Slide Editor Layout",
-      "description": "Constructing main XML user interface with live canvas preview, slide navigation bar, header inputs, question/option forms, and export toolbar.",
-      "files": ["app/src/main/res/layout/activity_main.xml"],
+      "title": "Design Main Layout Interface",
+      "description": "Constructing main XML user interface with interactive slide preview, pagination controller, and slide content editors.",
+      "files": [
+        "app/src/main/res/layout/activity_main.xml"
+      ],
       "status": "pending"
     },
     {
       "step": 9,
-      "title": "Design Bulk Text Import Dialog Layout",
-      "description": "Constructing Quick Import dialog XML layout for quick pasting of Q & 4 Options.",
-      "files": ["app/src/main/res/layout/dialog_bulk_import.xml"],
+      "title": "Design Bulk Text Import Dialog",
+      "description": "Constructing Quick Import dialog layout for rapidly pasting formatted questions and multiple choice options.",
+      "files": [
+        "app/src/main/res/layout/dialog_bulk_import.xml"
+      ],
       "status": "pending"
     },
     {
       "step": 10,
-      "title": "Implement Slide Editor Logic & Page Management",
-      "description": "Wiring UI interactions, multi-page creation, live dynamic updating, page reordering, deleting, and bulk text auto-parsing.",
-      "files": ["app/src/main/java/com/mcqslidecreator/app/MainActivity.java"],
+      "title": "Implement Slide Editor Controller Logic",
+      "description": "Wiring page management, live dynamic preview updates, template selection, and automatic bulk text parsing.",
+      "files": [
+        "app/src/main/java/com/mcqslidecreator/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 11,
-      "title": "Integrate MediaStore PDF Download & WhatsApp Share Intents",
-      "description": "Enabling public Downloads folder saving and direct PDF sharing via Intent chooser.",
-      "files": ["app/src/main/java/com/mcqslidecreator/app/MainActivity.java"],
+      "title": "Integrate PDF MediaStore Export and Intent Sharing",
+      "description": "Enabling public Downloads folder saving and direct PDF sharing via Android system chooser.",
+      "files": [
+        "app/src/main/java/com/mcqslidecreator/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 12,
       "title": "Building MCQ Slide Creator",
-      "description": "Final build assembly and debug compilation.",
+      "description": "Final compilation, release packaging, and APK binary assembly.",
       "files": [],
       "status": "pending"
     }
