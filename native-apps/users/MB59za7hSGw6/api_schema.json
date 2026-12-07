@@ -1,0 +1,39 @@
+{
+  "backend": true,
+  "api_base_url": "https://trumpledroid-api.cloudbeta28624.workers.dev",
+  "roles": {
+    "user": ["own"]
+  },
+  "collections": {
+    "customers": {
+      "fields": {
+        "name": "string",
+        "phone": "string",
+        "address": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "transactions": {
+      "fields": {
+        "customer_id": "string",
+        "type": "string",
+        "amount": "number",
+        "note": "string",
+        "date": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    }
+  },
+  "logic": {
+    "customer_balance": {
+      "type": "calculation",
+      "inputs": ["total_credit", "total_debit"],
+      "formula": "total_credit - total_debit"
+    },
+    "net_balance": {
+      "type": "calculation",
+      "inputs": ["total_got", "total_gave"],
+      "formula": "total_got - total_gave"
+    }
+  }
+}
