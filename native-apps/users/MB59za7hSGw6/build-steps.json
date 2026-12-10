@@ -2,110 +2,117 @@
   "steps": [
     {
       "step": 1,
-      "title": "Initialize Android Project Structure",
-      "description": "Setting up build environment, target SDKs, dependencies, and metadata configuration.",
-      "files": [
-        "app/build.gradle",
-        "app-meta.json"
-      ],
+      "title": "Initialize Project Structure",
+      "description": "Creating initial directory structure and package definitions.",
+      "files": [],
       "status": "pending"
     },
     {
       "step": 2,
-      "title": "Configure Manifest and Custom File Provider",
-      "description": "Declaring project permissions, main launcher activity, and ContentProvider for PDF document sharing.",
-      "files": [
-        "app/src/main/AndroidManifest.xml",
-        "app/src/main/java/com/mcqslidecreator/app/MCQFileProvider.java"
-      ],
+      "title": "Configure Application Metadata",
+      "description": "Setting up app-meta.json with unique app identity and package configuration.",
+      "files": ["app-meta.json"],
       "status": "pending"
     },
     {
       "step": 3,
-      "title": "Create Backend and Admin Settings Schema",
-      "description": "Defining mandatory project API schemas and admin setting parameters.",
-      "files": [
-        "api_schema.json",
-        "admin_setting_schema.json"
-      ],
+      "title": "Define API and Backend Schema",
+      "description": "Creating api_schema.json defining task collection structures and calculation logic.",
+      "files": ["api_schema.json"],
       "status": "pending"
     },
     {
       "step": 4,
-      "title": "Define MCQ Slide Data Models",
-      "description": "Implementing data class representing single question slides with header, options, and answer indices.",
-      "files": [
-        "app/src/main/java/com/mcqslidecreator/app/SlidePage.java"
-      ],
+      "title": "Configure Admin Setting Schema",
+      "description": "Creating admin_setting_schema.json for app configuration capabilities.",
+      "files": ["admin_setting_schema.json"],
       "status": "pending"
     },
     {
       "step": 5,
-      "title": "Implement Slide Templates System",
-      "description": "Creating pre-designed 16:9 color themes including Light Minimalist, Navy Educational, and Emerald Exam styles.",
-      "files": [
-        "app/src/main/java/com/mcqslidecreator/app/SlideTemplate.java"
-      ],
+      "title": "Setup Android Manifest",
+      "description": "Configuring AndroidManifest.xml with activities, theme settings, and network permissions.",
+      "files": ["app/src/main/AndroidManifest.xml"],
       "status": "pending"
     },
     {
       "step": 6,
-      "title": "Build Live 16:9 Slide Preview Canvas",
-      "description": "Creating native custom View with exact 16:9 landscape aspect ratio rendering, multi-line Unicode typography, and option cards.",
-      "files": [
-        "app/src/main/java/com/mcqslidecreator/app/SlidePreviewView.java"
-      ],
+      "title": "Configure Build Script",
+      "description": "Setting up app/build.gradle with compileSdk 34 and Java 8 settings.",
+      "files": ["app/build.gradle"],
       "status": "pending"
     },
     {
       "step": 7,
-      "title": "Develop Vector PDF Document Generator",
-      "description": "Utilizing android.graphics.pdf.PdfDocument to assemble slides into 1920x1080 landscape presentation PDF pages.",
-      "files": [
-        "app/src/main/java/com/mcqslidecreator/app/PdfGenerator.java"
-      ],
+      "title": "Implement Native HTTP API Client",
+      "description": "Developing BackendApi.java for secure communication with authentication and dynamic /data endpoints.",
+      "files": ["app/src/main/java/com/taskpulse/app/BackendApi.java"],
       "status": "pending"
     },
     {
       "step": 8,
-      "title": "Design Main Layout Interface",
-      "description": "Constructing main XML user interface with interactive slide preview, pagination controller, and slide content editors.",
-      "files": [
-        "app/src/main/res/layout/activity_main.xml"
-      ],
+      "title": "Create Task Data Model",
+      "description": "Developing TaskModel class to parse and handle task entities locally.",
+      "files": ["app/src/main/java/com/taskpulse/app/TaskModel.java"],
       "status": "pending"
     },
     {
       "step": 9,
-      "title": "Design Bulk Text Import Dialog",
-      "description": "Constructing Quick Import dialog layout for rapidly pasting formatted questions and multiple choice options.",
-      "files": [
-        "app/src/main/res/layout/dialog_bulk_import.xml"
-      ],
+      "title": "Design Login Interface",
+      "description": "Creating layout XML for the user authentication screen.",
+      "files": ["app/src/main/res/layout/activity_login.xml"],
       "status": "pending"
     },
     {
       "step": 10,
-      "title": "Implement Slide Editor Controller Logic",
-      "description": "Wiring page management, live dynamic preview updates, template selection, and automatic bulk text parsing.",
-      "files": [
-        "app/src/main/java/com/mcqslidecreator/app/MainActivity.java"
-      ],
+      "title": "Implement Login Logic & Forgot Password",
+      "description": "Creating LoginActivity with email auth, token storage, and OTP password recovery flow.",
+      "files": ["app/src/main/java/com/taskpulse/app/LoginActivity.java"],
       "status": "pending"
     },
     {
       "step": 11,
-      "title": "Integrate PDF MediaStore Export and Intent Sharing",
-      "description": "Enabling public Downloads folder saving and direct PDF sharing via Android system chooser.",
-      "files": [
-        "app/src/main/java/com/mcqslidecreator/app/MainActivity.java"
-      ],
+      "title": "Design Registration Interface",
+      "description": "Creating layout XML for user sign up screen.",
+      "files": ["app/src/main/res/layout/activity_register.xml"],
       "status": "pending"
     },
     {
       "step": 12,
-      "title": "Building MCQ Slide Creator",
-      "description": "Final compilation, release packaging, and APK binary assembly.",
+      "title": "Implement Registration Activity",
+      "description": "Developing RegisterActivity with registration and auto-login workflow.",
+      "files": ["app/src/main/java/com/taskpulse/app/RegisterActivity.java"],
+      "status": "pending"
+    },
+    {
+      "step": 13,
+      "title": "Design Main Task Dashboard UI",
+      "description": "Building activity_main.xml layout with task statistics, filtering, and add options.",
+      "files": ["app/src/main/res/layout/activity_main.xml"],
+      "status": "pending"
+    },
+    {
+      "step": 14,
+      "title": "Design Task Item & Custom Dialog Layouts",
+      "description": "Creating item_task.xml layout and task entry dialog design.",
+      "files": [
+        "app/src/main/res/layout/item_task.xml",
+        "app/src/main/res/layout/dialog_add_task.xml",
+        "app/src/main/res/layout/dialog_forgot_password.xml"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 15,
+      "title": "Implement Main Activity & Offline Analytics Logic",
+      "description": "Developing MainActivity with real-time statistics calculation, completion rate tracking, and CRUD operations.",
+      "files": ["app/src/main/java/com/taskpulse/app/MainActivity.java"],
+      "status": "pending"
+    },
+    {
+      "step": 16,
+      "title": "Building TaskPulse",
+      "description": "Compiling resources and building the debug APK artifact.",
       "files": [],
       "status": "pending"
     }
