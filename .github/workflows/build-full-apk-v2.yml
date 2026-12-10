@@ -752,55 +752,71 @@ jobs:
 
 
           # ------------------------------------------
-          # GET EXISTING FILE SHA
-          # ------------------------------------------
-
-          echo ""
-          echo "Getting existing GitHub file SHA..."
-
-          SHA=$(gh api \
-            "repos/$STORAGE_REPO/contents/$META_FILE" \
-            --jq '.sha' \
-            2>/dev/null || true)
-
-
-          # ------------------------------------------
-          # BASE64 CONTENT
-          # ------------------------------------------
-
-          CONTENT=$(base64 -w 0 "$NEW_FILE")
-
-
-          # ------------------------------------------
-          # CREATE OR UPDATE FILE
+          # CREATE OR UPDATE FILE (VIA --input FILE)
           # ------------------------------------------
 
           echo ""
           echo "Uploading metadata to GitHub..."
 
-          if [ -n "$SHA" ]; then
+          B64_FILE="$TMP_DIR/content.b64"
+          PAYLOAD_FILE="$TMP_DIR/payload.json"
 
-            echo "Updating existing:"
-            echo "$META_FILE"
+          base64 -w 0 "$NEW_FILE" > "$B64_FILE"
 
-            gh api \
+          MAX_PUT_RETRIES=3
+          PUT_SUCCESS=0
+
+          for ATTEMPT in $(seq 1 "$MAX_PUT_RETRIES"); do
+
+            SHA=$(gh api \
+              "repos/$STORAGE_REPO/contents/$META_FILE" \
+              --jq '.sha' \
+              2>/dev/null || true)
+
+            if [ -n "$SHA" ]; then
+
+              echo "Attempt $ATTEMPT/$MAX_PUT_RETRIES: Updating existing $META_FILE (SHA: $SHA)..."
+
+              jq -n \
+                --arg message "Update $META_FILE for $APP_ID" \
+                --arg sha "$SHA" \
+                --rawfile content "$B64_FILE" \
+                '{
+                  message: $message,
+                  content: ($content | gsub("[\\r\\n]+"; "")),
+                  sha: $sha
+                }' > "$PAYLOAD_FILE"
+
+            else
+
+              echo "Attempt $ATTEMPT/$MAX_PUT_RETRIES: Creating new $META_FILE..."
+
+              jq -n \
+                --arg message "Create $META_FILE" \
+                --rawfile content "$B64_FILE" \
+                '{
+                  message: $message,
+                  content: ($content | gsub("[\\r\\n]+"; ""))
+                }' > "$PAYLOAD_FILE"
+
+            fi
+
+            if gh api \
               --method PUT \
               "repos/$STORAGE_REPO/contents/$META_FILE" \
-              -f message="Update $META_FILE for $APP_ID" \
-              -f content="$CONTENT" \
-              -f sha="$SHA"
+              --input "$PAYLOAD_FILE" >/dev/null; then
+              PUT_SUCCESS=1
+              break
+            fi
 
-          else
+            echo "::warning::Metadata PUT attempt $ATTEMPT failed. Retrying..."
+            sleep 2
 
-            echo "Creating new:"
-            echo "$META_FILE"
+          done
 
-            gh api \
-              --method PUT \
-              "repos/$STORAGE_REPO/contents/$META_FILE" \
-              -f message="Create $META_FILE" \
-              -f content="$CONTENT"
-
+          if [ "$PUT_SUCCESS" -ne 1 ]; then
+            echo "::error::Failed to update $META_FILE after $MAX_PUT_RETRIES attempts."
+            exit 1
           fi
 
 
