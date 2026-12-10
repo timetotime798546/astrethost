@@ -20,8 +20,8 @@ ASTRETHOST BUILD ERROR LOG
 ==================================================
 App Name: TaskPulse
 App ID: app_6b1a32de2fec9
-Build ID: 48476809568
-Time: 2026-12-10 00:12:15
+Build ID: 48480096616
+Time: 2026-12-10 00:31:56
 ==================================================
 
 ==================================================
@@ -31,9 +31,9 @@ Method: File reference + extension + error keyword + context
 Context before match: 8 lines
 Context after match: 12 lines
 Maximum extracted characters: 30000
-Original log characters: 194614
-Extracted error characters: 30042
-File references detected: 313
+Original log characters: 275859
+Extracted error characters: 20093
+File references detected: 62
 ==================================================
 
 WHAT WENT WRONG / RELEVANT BUILD ERROR
@@ -45,7 +45,7 @@ token: ***
 
 Resolved Java 17.0.21+2 from tool-cache
 Setting Java 17.0.21+2 as the default
-(node:2375) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(node:2174) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 Creating toolchains.xml for JDK version 17 from temurin
 Writing to /home/runner/.m2/toolchains.xml
@@ -74,7 +74,7 @@ Pkg.Desc=Android SDK Command-line Tools
 
 Wrong version in preinstalled sdkmanager
 Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip
-[command]/usr/bin/unzip -o -q /home/runner/work/_temp/8d831f54-256d-4236-a59d-a1fb77ee007c
+[command]/usr/bin/unzip -o -q /home/runner/work/_temp/2fb84428-06aa-4e88-a7c1-40f22f48dc3d
 Accepting Android SDK licenses
 [command]/usr/local/lib/android/sdk/cmdline-tools/22.0/bin/sdkmanager --licenses
 WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Use Android CLI instead.
@@ -192,6 +192,7 @@ PROJECT FILES
 ./app-meta.json
 ./app/build.gradle
 ./app/proguard-rules.pro
+./build-error.log
 ./build-steps.json
 ./build.gradle
 ./local.properties
@@ -223,12 +224,7 @@ Warning: SDK processing. This version only understands SDK XML versions up to 3 
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
 > Task :app:parseReleaseLocalResources
-
 > Task :app:processReleaseMainManifest
-package="com.taskpulse.app" found in source AndroidManifest.xml: /home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.taskpulse.app" from the source AndroidManifest.xml: /home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/AndroidManifest.xml.
-
 > Task :app:processReleaseManifest
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseJniLibFolders
@@ -243,176 +239,174 @@ Recommendation: remove package="com.taskpulse.app" from the source AndroidManife
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
+> Task :app:processReleaseManifestForPackage
 > Task :app:compressReleaseAssets
 > Task :app:mergeExtDexRelease
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:collectReleaseDependencies
+> Task :app:processReleaseResources
 > Task :app:sdkReleaseDependencyData
-> Task :app:validateSigningRelease
 > Task :app:mergeReleaseJavaResource
+> Task :app:compileReleaseJavaWithJavac
+
+> Task :app:generateReleaseLintVitalReportModel
+Generating lint files for backported methods only (compile API B)
+
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
-> Task :app:processReleaseManifestForPackage
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:processReleaseResources FAILED
+> Task :app:optimizeReleaseResources
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:assembleRelease
 
-FAILURE: Build failed with an exception.
+BUILD SUCCESSFUL in 27s
+42 actionable tasks: 42 executed
 
-Execution failed for task ':app:processReleaseResources'.
-> A failure occurred while executing com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$TaskAction
-> Android resource linking failed
-ERROR: /home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/res/layout/activity_main.xml:44: AAPT: error: attribute android:margin not found.
+Gradle build completed successfully.
+[36;1mecho "VERIFYING APK"[0m
+[36;1mecho "Checking:"[0m
+[36;1mecho "$APK_SOURCE"[0m
+[36;1mif [ ! -f "$APK_SOURCE" ]; then[0m
+[36;1m  echo "::error::APK was not generated."[0m
+[36;1mecho "APK successfully generated."[0m
+[36;1mls -lh "$APK_SOURCE"[0m
+[36;1m  SAFE_NAME="app"[0m
+[36;1mTARGET_DIR="native-apps/users/MB59za7hSGw6/app/build/outputs/apk/release"[0m
+[36;1mAPK_SOURCE="$TARGET_DIR/app-release.apk"[0m
+[36;1m  echo "::error::APK not found at expected path: $APK_SOURCE"[0m
+[36;1mAPK_NAME="${SAFE_NAME}.apk"[0m
+[36;1mAPK_TARGET="$TARGET_DIR/$APK_NAME"[0m
+[36;1mcp "$APK_SOURCE" "$APK_TARGET"[0m
+[36;1mecho "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"[0m
+[36;1mecho "apk_path=$APK_TARGET" >> "$GITHUB_OUTPUT"[0m
+Original Name: TaskPulse
+Saved As: TaskPulse.apk
+-rw-r--r-- 1 runner runner 175K Dec 10 05:31 native-apps/users/MB59za7hSGw6/app/build/outputs/apk/release/TaskPulse.apk
 
-ERROR: /home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/res/layout/dialog_add_task.xml:59: AAPT: error: resource android:array/imToMaps not found.
+name: MB59za7hSGw6-TaskPulse.apk
+path: native-apps/users/MB59za7hSGw6/app/build/outputs/apk/release/TaskPulse.apk
+if-no-files-found: error
+compression-level: 6
+overwrite: false
+include-hidden-files: false
 
-* Try:
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
+(node:3184) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+With the provided path, there will be 1 file uploaded
+[36;1mSTORAGE_REPO="timetotime798546/apk-storage"[0m
+[36;1m# ------------------------------------------[0m
+[36;1m# SAFE USER FILE NAME[0m
+[36;1mSAFE_USER_ID=$(printf '%s' "$USER_ID" | tr -cd '[:alnum:]!_-')[0m
+[36;1mMETA_FILE="${SAFE_USER_ID}-apps-info.json"[0m
+[36;1mecho "User ID:"[0m
+[36;1mecho "$USER_ID"[0m
+[36;1mecho "Project Name:"[0m
+[36;1mecho "$PROJECT_NAME"[0m
+[36;1mecho "Metadata file:"[0m
+[36;1mecho "$META_FILE"[0m
+[36;1mecho "Getting GitHub release information..."[0m
+[36;1mRELEASE_JSON=$(gh api \[0m
+[36;1m  "repos/$STORAGE_REPO/releases/tags/$TAG_NAME")[0m
+[36;1mif [ -z "$RELEASE_JSON" ]; then[0m
+[36;1m  echo "::error::Unable to get APK release information."[0m
+[36;1m# RELEASE ID[0m
+[36;1mRELEASE_ID=$(echo "$RELEASE_JSON" | jq -r '.id')[0m
+[36;1mif [ -z "$RELEASE_ID" ] || [ "$RELEASE_ID" = "null" ]; then[0m
+[36;1m  echo "::error::Release ID not found."[0m
+[36;1mecho "Release ID:"[0m
+[36;1mecho "$RELEASE_ID"[0m
+[36;1m# RELEASE CREATED / PUBLISHED TIME[0m
+[36;1m# FIND APK ASSET[0m
+[36;1mASSET_JSON=$(echo "$RELEASE_JSON" | jq \[0m
+[36;1m  --arg APK_NAME "$APK_NAME" \[0m
+[36;1m  '.assets[] | select(.name == $APK_NAME)')[0m
+[36;1mif [ -z "$ASSET_JSON" ]; then[0m
+[36;1m  echo "::error::APK asset was not found in GitHub Release."[0m
+[36;1m# GITHUB ASSET API URL[0m
+[36;1mASSET_URL=$(echo "$ASSET_JSON" | jq -r '.url')[0m
+[36;1mif [ -z "$ASSET_URL" ] || [ "$ASSET_URL" = "null" ]; then[0m
+[36;1m  echo "::error::APK asset URL not found."[0m
+[36;1mecho "APK asset URL:"[0m
+[36;1mecho "$ASSET_URL"[0m
+[36;1m# CREATE DOWNLOAD URL[0m
+[36;1m# TEMP DIRECTORY[0m
+[36;1mTMP_DIR=$(mktemp -d)[0m
+[36;1mOLD_FILE="$TMP_DIR/old.json"[0m
+[36;1mNEW_FILE="$TMP_DIR/new.json"[0m
+[36;1m# DOWNLOAD EXISTING USER JSON[0m
+[36;1mecho "Checking existing user apps-info.json..."[0m
+[36;1mif gh api \[0m
+[36;1m  "repos/$STORAGE_REPO/contents/$META_FILE" \[0m
+[36;1m  --jq '.content' \[0m
+[36;1m  2>/dev/null \[0m
+[36;1m  | base64 -d > "$OLD_FILE" 2>/dev/null; then[0m
+[36;1m  echo "Existing file found."[0m
+[36;1m  if ! jq empty "$OLD_FILE" >/dev/null 2>&1; then[0m
+[36;1m    echo "::warning::Existing JSON is invalid. Starting with empty array."[0m
+[36;1m    echo "[]" > "$OLD_FILE"[0m
+[36;1m  > "$NEW_FILE"[0m
+[36;1m# VALIDATE JSON[0m
+[36;1mecho "Validating apps-info.json..."[0m
+[36;1mjq empty "$NEW_FILE"[0m
+[36;1mecho "UPDATED USER APPS INFO"[0m
+[36;1mcat "$NEW_FILE"[0m
+[36;1m# CLEAN TEMP[0m
+[36;1mrm -rf "$TMP_DIR"[0m
+[36;1mecho "apps-info.json UPDATE COMPLETE"[0m
+[36;1mecho "File:"[0m
+[36;1mecho "APK:"[0m
+User ID:
+MB59za7hSGw6
 
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:processReleaseResources'.
-at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:148)
-at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:282)
-at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:146)
-at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:134)
-at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
-at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
-at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
-at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
-at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
-30 actionable tasks: 30 executed
-at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
-at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
-at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
-at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
-at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
-at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
-at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
-at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
-at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
-at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
-at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:116)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
-at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
-at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
-at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
-at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
-at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
-at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
-at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
-at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
-at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
-at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
-at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
-at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
-at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
-at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
-at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
-at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
-at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
-at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
-at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$TaskAction
-at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForComple
+Metadata file:
+MB59za7hSGw6-apps-info.json
 
-================ EXTRACTED LOG CONTINUED ================
+Release tag:
+apk-MB59za7hSGw6-app_6b1a32de2fec9
 
-Step.execute(ResolveInputChangesStep.java:40)
-at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
-at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:179)
-at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:70)
-at org.gradle.internal.Either$Right.fold(Either.java:175)
-at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:59)
-at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:68)
-at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:46)
-at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:36)
-at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:25)
-at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:36)
-at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:22)
-at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:91)
-at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:55)
-at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:55)
-at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:37)
-at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
-at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
-at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
-at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
-at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:76)
-at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:37)
-at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:108)
-at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:55)
-at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:71)
-at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:45)
-at org.gradle.internal.execution.steps.SkipEmptyWorkStep.executeWithNonEmptySources(SkipEmptyWorkStep.java:177)
-at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:81)
-at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:53)
-at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:32)
-at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:21)
-at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
-at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
-at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
-at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:75)
-at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:41)
-at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:66)
-at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:66)
-at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:38)
-at org.gradle.internal.execution.steps.AssignWorkspaceStep.lambda$execute$0(AssignWorkspaceStep.java:32)
-at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:293)
-at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:30)
-at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:21)
-at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:37)
-at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:27)
-at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:47)
-at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:34)
-at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
-at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:145)
-Caused by: com.android.builder.internal.aapt.v2.Aapt2Exception: Android resource linking failed
+Getting GitHub release information...
 
-at com.android.builder.internal.aapt.v2.Aapt2Exception$Companion.create(Aapt2Exception.kt:45)
-at com.android.builder.internal.aapt.v2.Aapt2Exception$Companion.create$default(Aapt2Exception.kt:33)
-at com.android.build.gradle.internal.res.Aapt2ErrorUtils.rewriteException(Aapt2ErrorUtils.kt:262)
-at com.android.build.gradle.internal.res.Aapt2ErrorUtils.rewriteLinkException(Aapt2ErrorUtils.kt:133)
-at com.android.build.gradle.internal.res.Aapt2ProcessResourcesRunnableKt.processResources(Aapt2ProcessResourcesRunnable.kt:76)
-at com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$Companion.invokeAaptForSplit(LinkApplicationAndroidResourcesTask.kt:941)
-at com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$Companion.access$invokeAaptForSplit(LinkApplicationAndroidResourcesTask.kt:796)
-at com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$TaskAction.run(LinkApplicationAndroidResourcesTask.kt:432)
-at com.android.build.gradle.internal.profile.ProfileAwareWorkAction.execute(ProfileAwareWorkAction.kt:74)
-at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
-at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
-at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
-at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
-at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
-at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
-at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
-at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
-at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
-at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:170)
-at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:187)
-at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:120)
-at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:162)
-at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:133)
-at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:157)
-at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:126)
-... 2 more
+Release ID:
+476216877
 
-BUILD FAILED in 20s
-Process completed with exit code 1.
+APK asset URL:
+https://api.github.com/repos/timetotime798546/apk-storage/releases/assets/858845523
+
+Download URL created:
+https://astrethost-apk-storage.cloudappbuild7292.workers.dev/download?user_id=MB59za7hSGw6&asset=https%3A%2F%2Fapi.github.com%2Frepos%2Ftimetotime798546%2Fapk-storage%2Freleases%2Fassets%2F858845523&name=TaskPulse.apk&storage_owner=timetotime798546
+
+Checking existing user apps-info.json...
+Existing file found.
+
+Validating apps-info.json...
+
+UPDATED USER APPS INFO
+[
+{
+"app_id": "app_6ae475b0b3902",
+"user_id": "MB59za7hSGw6",
+"project_name": "slice-master",
+"app_name": "Slice Master",
+"package_name": "com.slicemaster.app",
+"status": "success",
+"apk_ready_at": "2026-12-10 05:31:43"
+}
+]
+
+Getting existing GitHub file SHA...
+
+Uploading metadata to GitHub...
+Updating existing:
+/home/runner/work/_temp/5282e578-8fd2-4c81-be00-f07405645d18.sh: line 290: /usr/bin/gh: Argument list too long
+Process completed with exit code 126.
 
 [36;1mrm -f gradle-8.5-bin.zip[0m
 [36;1mrm -rf gradle-8.5[0m
-
-Post job cleanup.

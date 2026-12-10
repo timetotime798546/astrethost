@@ -2,103 +2,115 @@
   "steps": [
     {
       "step": 1,
-      "title": "Analyze Build Failure Logs",
-      "description": "Inspecting AAPT resource linking errors in activity_main.xml and dialog_add_task.xml.",
-      "files": [],
+      "title": "Inspect Environment Configuration",
+      "description": "Verify Java 17, Gradle 8.5, and compileSdk 34 settings.",
+      "files": [
+        "build.gradle",
+        "app/build.gradle"
+      ],
       "status": "pending"
     },
     {
       "step": 2,
-      "title": "Fix Layout Attributes in activity_main.xml",
-      "description": "Replacing invalid android:margin attribute with android:layout_margin in main layout.",
+      "title": "Verify Application Metadata",
+      "description": "Validate app_name TaskPulse and app_id in metadata assets.",
       "files": [
-        "app/src/main/res/layout/activity_main.xml"
+        "app-meta.json",
+        "app/src/main/assets/app-meta.json"
       ],
       "status": "pending"
     },
     {
       "step": 3,
-      "title": "Update dialog_add_task.xml Layout",
-      "description": "Removing invalid XML entries attribute from task priority Spinner component.",
+      "title": "Validate API & Admin Setting Schemas",
+      "description": "Ensure generic backend endpoint mappings and collection definitions.",
       "files": [
-        "app/src/main/res/layout/dialog_add_task.xml"
+        "api_schema.json",
+        "admin_setting_schema.json"
       ],
       "status": "pending"
     },
     {
       "step": 4,
-      "title": "Programmatic Spinner Population in MainActivity",
-      "description": "Populating priority Spinner using native ArrayAdapter in MainActivity.java to eliminate AAPT resource lookup issues.",
-      "files": [
-        "app/src/main/java/com/taskpulse/app/MainActivity.java"
-      ],
-      "status": "pending"
-    },
-    {
-      "step": 5,
-      "title": "Clean AndroidManifest Namespace",
-      "description": "Removing deprecated package attribute from AndroidManifest.xml.",
+      "title": "Audit Android Manifest Declarations",
+      "description": "Check permissions, application theme, and launcher activity settings.",
       "files": [
         "app/src/main/AndroidManifest.xml"
       ],
       "status": "pending"
     },
     {
-      "step": 6,
-      "title": "Verify Backend API Integration",
-      "description": "Ensuring BackendApi methods strictly follow authentication and /data CRUD response contracts.",
+      "step": 5,
+      "title": "Verify Native HTTP Backend API Client",
+      "description": "Audit HttpURLConnection calls for auth, OTP, actions, and CRUD.",
       "files": [
         "app/src/main/java/com/taskpulse/app/BackendApi.java"
       ],
       "status": "pending"
     },
     {
-      "step": 7,
-      "title": "Verify Task Model Data Parsing",
-      "description": "Validating TaskModel for safe JSON parsing and default fallback values.",
+      "step": 6,
+      "title": "Audit Data Model & JSON Parsing",
+      "description": "Validate TaskModel field mapping and JSON serialization routines.",
       "files": [
         "app/src/main/java/com/taskpulse/app/TaskModel.java"
       ],
       "status": "pending"
     },
     {
-      "step": 8,
-      "title": "Verify User Authentication Flow",
-      "description": "Checking LoginActivity and RegisterActivity for token management and password recovery.",
+      "step": 7,
+      "title": "Validate Authentication & OTP Flow",
+      "description": "Ensure secure token storage and password recovery dialog logic.",
       "files": [
-        "app/src/main/java/com/taskpulse/app/LoginActivity.java"
+        "app/src/main/java/com/taskpulse/app/LoginActivity.java",
+        "app/src/main/java/com/taskpulse/app/RegisterActivity.java"
       ],
       "status": "pending"
     },
     {
-      "step": 9,
-      "title": "Validate Deterministic Offline Calculations",
-      "description": "Ensuring task completion rate and points totals are calculated locally in Java.",
+      "step": 8,
+      "title": "Review Dashboard & Offline Calculation Logic",
+      "description": "Validate task filtering, statistics calculation, and progress updates.",
       "files": [
         "app/src/main/java/com/taskpulse/app/MainActivity.java"
       ],
       "status": "pending"
     },
     {
-      "step": 10,
-      "title": "Verify Assets and App Metadata",
-      "description": "Confirming app-meta.json and runtime assets app_id match expectation.",
+      "step": 9,
+      "title": "Audit Layout XML Resources",
+      "description": "Check layout constraints, view containers, and input fields.",
       "files": [
-        "app/src/main/assets/app-meta.json"
+        "app/src/main/res/layout/activity_main.xml",
+        "app/src/main/res/layout/activity_login.xml",
+        "app/src/main/res/layout/activity_register.xml"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Audit Dialog & Item Layout Resources",
+      "description": "Ensure task list item layout and popup dialog views are valid.",
+      "files": [
+        "app/src/main/res/layout/item_task.xml",
+        "app/src/main/res/layout/dialog_add_task.xml",
+        "app/src/main/res/layout/dialog_forgot_password.xml"
       ],
       "status": "pending"
     },
     {
       "step": 11,
-      "title": "Pre-Compile Verification",
-      "description": "Verifying all XML layouts and Java sources adhere to Android SDK 34 compatibility.",
-      "files": [],
+      "title": "Verify Resource Strings & Arrays",
+      "description": "Ensure array resources and priority levels are declared correctly.",
+      "files": [
+        "app/src/main/res/values/arrays.xml"
+      ],
       "status": "pending"
     },
     {
       "step": 12,
       "title": "Building TaskPulse",
-      "description": "Compiling resources and building the debug/release APK artifact.",
+      "description": "Compile clean Java source code, bundle assets, and package the release APK.",
       "files": [],
       "status": "pending"
     }
