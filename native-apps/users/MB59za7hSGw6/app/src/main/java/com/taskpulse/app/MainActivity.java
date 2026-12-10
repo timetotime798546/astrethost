@@ -9,6 +9,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -203,6 +204,12 @@ public class MainActivity extends Activity {
         final Spinner spPriority = dialog.findViewById(R.id.sp_task_priority);
         final EditText etPoints = dialog.findViewById(R.id.et_task_points);
         final Button btnSave = dialog.findViewById(R.id.btn_save_task);
+
+        String[] priorities = new String[]{"High", "Medium", "Low"};
+        ArrayAdapter<String> priorityAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, priorities);
+        priorityAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spPriority.setAdapter(priorityAdapter);
+        spPriority.setSelection(1);
 
         btnSave.setOnClickListener(new View.OnClickListener() {
             @Override

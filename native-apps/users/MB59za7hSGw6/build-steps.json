@@ -2,117 +2,103 @@
   "steps": [
     {
       "step": 1,
-      "title": "Initialize Project Structure",
-      "description": "Creating initial directory structure and package definitions.",
+      "title": "Analyze Build Failure Logs",
+      "description": "Inspecting AAPT resource linking errors in activity_main.xml and dialog_add_task.xml.",
       "files": [],
       "status": "pending"
     },
     {
       "step": 2,
-      "title": "Configure Application Metadata",
-      "description": "Setting up app-meta.json with unique app identity and package configuration.",
-      "files": ["app-meta.json"],
-      "status": "pending"
-    },
-    {
-      "step": 3,
-      "title": "Define API and Backend Schema",
-      "description": "Creating api_schema.json defining task collection structures and calculation logic.",
-      "files": ["api_schema.json"],
-      "status": "pending"
-    },
-    {
-      "step": 4,
-      "title": "Configure Admin Setting Schema",
-      "description": "Creating admin_setting_schema.json for app configuration capabilities.",
-      "files": ["admin_setting_schema.json"],
-      "status": "pending"
-    },
-    {
-      "step": 5,
-      "title": "Setup Android Manifest",
-      "description": "Configuring AndroidManifest.xml with activities, theme settings, and network permissions.",
-      "files": ["app/src/main/AndroidManifest.xml"],
-      "status": "pending"
-    },
-    {
-      "step": 6,
-      "title": "Configure Build Script",
-      "description": "Setting up app/build.gradle with compileSdk 34 and Java 8 settings.",
-      "files": ["app/build.gradle"],
-      "status": "pending"
-    },
-    {
-      "step": 7,
-      "title": "Implement Native HTTP API Client",
-      "description": "Developing BackendApi.java for secure communication with authentication and dynamic /data endpoints.",
-      "files": ["app/src/main/java/com/taskpulse/app/BackendApi.java"],
-      "status": "pending"
-    },
-    {
-      "step": 8,
-      "title": "Create Task Data Model",
-      "description": "Developing TaskModel class to parse and handle task entities locally.",
-      "files": ["app/src/main/java/com/taskpulse/app/TaskModel.java"],
-      "status": "pending"
-    },
-    {
-      "step": 9,
-      "title": "Design Login Interface",
-      "description": "Creating layout XML for the user authentication screen.",
-      "files": ["app/src/main/res/layout/activity_login.xml"],
-      "status": "pending"
-    },
-    {
-      "step": 10,
-      "title": "Implement Login Logic & Forgot Password",
-      "description": "Creating LoginActivity with email auth, token storage, and OTP password recovery flow.",
-      "files": ["app/src/main/java/com/taskpulse/app/LoginActivity.java"],
-      "status": "pending"
-    },
-    {
-      "step": 11,
-      "title": "Design Registration Interface",
-      "description": "Creating layout XML for user sign up screen.",
-      "files": ["app/src/main/res/layout/activity_register.xml"],
-      "status": "pending"
-    },
-    {
-      "step": 12,
-      "title": "Implement Registration Activity",
-      "description": "Developing RegisterActivity with registration and auto-login workflow.",
-      "files": ["app/src/main/java/com/taskpulse/app/RegisterActivity.java"],
-      "status": "pending"
-    },
-    {
-      "step": 13,
-      "title": "Design Main Task Dashboard UI",
-      "description": "Building activity_main.xml layout with task statistics, filtering, and add options.",
-      "files": ["app/src/main/res/layout/activity_main.xml"],
-      "status": "pending"
-    },
-    {
-      "step": 14,
-      "title": "Design Task Item & Custom Dialog Layouts",
-      "description": "Creating item_task.xml layout and task entry dialog design.",
+      "title": "Fix Layout Attributes in activity_main.xml",
+      "description": "Replacing invalid android:margin attribute with android:layout_margin in main layout.",
       "files": [
-        "app/src/main/res/layout/item_task.xml",
-        "app/src/main/res/layout/dialog_add_task.xml",
-        "app/src/main/res/layout/dialog_forgot_password.xml"
+        "app/src/main/res/layout/activity_main.xml"
       ],
       "status": "pending"
     },
     {
-      "step": 15,
-      "title": "Implement Main Activity & Offline Analytics Logic",
-      "description": "Developing MainActivity with real-time statistics calculation, completion rate tracking, and CRUD operations.",
-      "files": ["app/src/main/java/com/taskpulse/app/MainActivity.java"],
+      "step": 3,
+      "title": "Update dialog_add_task.xml Layout",
+      "description": "Removing invalid XML entries attribute from task priority Spinner component.",
+      "files": [
+        "app/src/main/res/layout/dialog_add_task.xml"
+      ],
       "status": "pending"
     },
     {
-      "step": 16,
+      "step": 4,
+      "title": "Programmatic Spinner Population in MainActivity",
+      "description": "Populating priority Spinner using native ArrayAdapter in MainActivity.java to eliminate AAPT resource lookup issues.",
+      "files": [
+        "app/src/main/java/com/taskpulse/app/MainActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Clean AndroidManifest Namespace",
+      "description": "Removing deprecated package attribute from AndroidManifest.xml.",
+      "files": [
+        "app/src/main/AndroidManifest.xml"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Verify Backend API Integration",
+      "description": "Ensuring BackendApi methods strictly follow authentication and /data CRUD response contracts.",
+      "files": [
+        "app/src/main/java/com/taskpulse/app/BackendApi.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Verify Task Model Data Parsing",
+      "description": "Validating TaskModel for safe JSON parsing and default fallback values.",
+      "files": [
+        "app/src/main/java/com/taskpulse/app/TaskModel.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Verify User Authentication Flow",
+      "description": "Checking LoginActivity and RegisterActivity for token management and password recovery.",
+      "files": [
+        "app/src/main/java/com/taskpulse/app/LoginActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Validate Deterministic Offline Calculations",
+      "description": "Ensuring task completion rate and points totals are calculated locally in Java.",
+      "files": [
+        "app/src/main/java/com/taskpulse/app/MainActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Verify Assets and App Metadata",
+      "description": "Confirming app-meta.json and runtime assets app_id match expectation.",
+      "files": [
+        "app/src/main/assets/app-meta.json"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Pre-Compile Verification",
+      "description": "Verifying all XML layouts and Java sources adhere to Android SDK 34 compatibility.",
+      "files": [],
+      "status": "pending"
+    },
+    {
+      "step": 12,
       "title": "Building TaskPulse",
-      "description": "Compiling resources and building the debug APK artifact.",
+      "description": "Compiling resources and building the debug/release APK artifact.",
       "files": [],
       "status": "pending"
     }
