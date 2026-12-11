@@ -2,64 +2,86 @@
   "steps": [
     {
       "step": 1,
-      "title": "Configure App Build Environment",
-      "description": "Align build.gradle namespace, applicationId, and Java source compatibility version with target SDK 34.",
+      "title": "Configure Build Environment and AGP Settings",
+      "description": "Align Gradle configuration with target SDK 34 and AGP 8.3.2 requirements.",
       "files": [
-        "app/build.gradle",
-        "app-meta.json"
+        "app/build.gradle"
       ],
       "status": "pending"
     },
     {
       "step": 2,
-      "title": "Fix Main Dashboard Layout XML Entities",
-      "description": "Escape unescaped ampersand characters in text resources inside activity_main.xml.",
-      "files": [
-        "app/src/main/res/layout/activity_main.xml"
-      ],
-      "status": "pending"
-    },
-    {
-      "step": 3,
-      "title": "Fix Billing Activity Layout XML Entities",
-      "description": "Fix XML entity parsing issues by properly escaping ampersand symbols in activity_billing.xml.",
-      "files": [
-        "app/src/main/res/layout/activity_billing.xml"
-      ],
-      "status": "pending"
-    },
-    {
-      "step": 4,
-      "title": "Fix Inventory Layout XML Entities",
-      "description": "Replace literal ampersands with XML entity references in activity_inventory.xml and item_inventory.xml.",
-      "files": [
-        "app/src/main/res/layout/activity_inventory.xml",
-        "app/src/main/res/layout/item_inventory.xml"
-      ],
-      "status": "pending"
-    },
-    {
-      "step": 5,
-      "title": "Fix Sales History Layout XML Entities",
-      "description": "Escape special character references in activity_history.xml.",
-      "files": [
-        "app/src/main/res/layout/activity_history.xml"
-      ],
-      "status": "pending"
-    },
-    {
-      "step": 6,
-      "title": "Verify Manifest & Activity Configurations",
-      "description": "Check AndroidManifest.xml for proper activity exports and app launchers.",
+      "title": "Remove Package Attribute from Android Manifest",
+      "description": "Remove legacy package attribute from AndroidManifest.xml as required by AGP 8.3.2.",
       "files": [
         "app/src/main/AndroidManifest.xml"
       ],
       "status": "pending"
     },
     {
+      "step": 3,
+      "title": "Align Gradle Application ID and Namespace",
+      "description": "Ensure namespace and applicationId match package com.kiranadukanmanager.app across build settings.",
+      "files": [
+        "app/build.gradle"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "Update Java Source Compatibility",
+      "description": "Upgrade Java source and target compatibility to Java 8.",
+      "files": [
+        "app/build.gradle"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Verify Native Data Models and Local Storage",
+      "description": "Audit DataManager, KiranaItem, Customer, BillRecord, and KhataEntry models for JSON persistence.",
+      "files": [],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Validate POS Billing Counter Calculation Logic",
+      "description": "Check real-time cart subtotal, discount deductions, stock quantity updates, and payment mode handling.",
+      "files": [],
+      "status": "pending"
+    },
+    {
       "step": 7,
+      "title": "Check Stock Inventory Management",
+      "description": "Ensure low-stock triggers, item addition, editing, and stock count increments function properly.",
+      "files": [],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Verify Udhar Khata Ledger Workflows",
+      "description": "Validate customer ledger calculations for Udhar additions and Jama payments.",
+      "files": [],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Audit Dashboard Metrics and Statistics",
+      "description": "Verify local calculation routines for daily sales total, outstanding Udhar balance, and customer count.",
+      "files": [],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Verify XML Layout Entities and Theme Compliance",
+      "description": "Ensure all layout resources comply with Android standard Material theme definitions.",
+      "files": [],
+      "status": "pending"
+    },
+    {
+      "step": 11,
       "title": "Building Kirana Dukan Manager",
-      "description": "Compiling full offline Android native application executable binary.",
+      "description": "Compiling full offline Kirana Dukan Manager Android APK executable binary.",
       "files": [],
       "status": "pending"
     }
