@@ -1,0 +1,133 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Configure Kirana Dukan Manager Project Environment",
+      "description": "Setting up package structure and target Android SDK parameters.",
+      "files": [
+        "app/build.gradle",
+        "app-meta.json"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "title": "Define Manifest and Activity Declarations",
+      "description": "Configuring AndroidManifest.xml with entry activities for billing, inventory, and khata ledger.",
+      "files": [
+        "app/src/main/AndroidManifest.xml"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "title": "Define API & Local Storage Schema",
+      "description": "Specifying offline local JSON persistence schema for Kirana store data management.",
+      "files": [
+        "api_schema.json"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "Create Visual UI Drawables and Styles",
+      "description": "Designing custom card backgrounds, action buttons, input fields, and status badges.",
+      "files": [
+        "app/src/main/res/drawable/bg_card.xml",
+        "app/src/main/res/drawable/bg_button_primary.xml",
+        "app/src/main/res/drawable/bg_button_accent.xml",
+        "app/src/main/res/drawable/bg_badge_red.xml",
+        "app/src/main/res/drawable/bg_badge_green.xml",
+        "app/src/main/res/drawable/bg_edittext.xml"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Implement Offline Data Models",
+      "description": "Creating Java data models for Inventory Items, Customer Khata, Bill Records, and Udhar Transactions.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/KiranaItem.java",
+        "app/src/main/java/com/kiranadukanmanager/app/Customer.java",
+        "app/src/main/java/com/kiranadukanmanager/app/BillRecord.java",
+        "app/src/main/java/com/kiranadukanmanager/app/KhataEntry.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Develop Local Data Persistence Engine",
+      "description": "Building DataManager helper for fast offline JSON read/write operations and automatic initial stock seeding.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/DataManager.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Develop Shop Dashboard Interface",
+      "description": "Creating main Activity with live stats for today's sales, udhar balances, and low stock warnings.",
+      "files": [
+        "app/src/main/res/layout/activity_main.xml",
+        "app/src/main/java/com/kiranadukanmanager/app/MainActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Implement POS Billing Counter System",
+      "description": "Building interactive checkout screen with live local bill total calculation, item picker, discounts, and Cash/Udhar modes.",
+      "files": [
+        "app/src/main/res/layout/activity_billing.xml",
+        "app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Implement Kirana Inventory & Stock Manager",
+      "description": "Building inventory view with stock adjustment, item category filters, quick stock increment/decrement, and low stock indicators.",
+      "files": [
+        "app/src/main/res/layout/activity_inventory.xml",
+        "app/src/main/res/layout/dialog_add_item.xml",
+        "app/src/main/res/layout/item_inventory.xml",
+        "app/src/main/java/com/kiranadukanmanager/app/InventoryActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Implement Customer Udhar Ledger (Khata)",
+      "description": "Building customer balance list and individual customer ledger with Udhar (+), Jama (-), and WhatsApp SMS payment reminders.",
+      "files": [
+        "app/src/main/res/layout/activity_customer_khata.xml",
+        "app/src/main/res/layout/activity_customer_detail.xml",
+        "app/src/main/res/layout/dialog_add_customer.xml",
+        "app/src/main/res/layout/dialog_khata_entry.xml",
+        "app/src/main/res/layout/item_customer.xml",
+        "app/src/main/res/layout/item_khata_entry.xml",
+        "app/src/main/java/com/kiranadukanmanager/app/CustomerKhataActivity.java",
+        "app/src/main/java/com/kiranadukanmanager/app/CustomerDetailActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Implement Billing & Receipt Sales History",
+      "description": "Building receipt log with itemized transaction breakdown and total sales sum calculation.",
+      "files": [
+        "app/src/main/res/layout/activity_history.xml",
+        "app/src/main/res/layout/item_bill.xml",
+        "app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 12,
+      "title": "Building Kirana Dukan Manager",
+      "description": "Compiling full offline Android native application executable binary.",
+      "files": [],
+      "status": "pending"
+    }
+  ]
+}
