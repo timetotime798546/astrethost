@@ -2,8 +2,8 @@
   "steps": [
     {
       "step": 1,
-      "title": "Configure Build Environment and AGP Settings",
-      "description": "Align Gradle configuration with target SDK 34 and AGP 8.3.2 requirements.",
+      "title": "Fix Gradle Namespace and Application ID",
+      "description": "Align namespace and applicationId with com.kiranadukanmanager.app so R class generates in correct package.",
       "files": [
         "app/build.gradle"
       ],
@@ -11,17 +11,17 @@
     },
     {
       "step": 2,
-      "title": "Remove Package Attribute from Android Manifest",
-      "description": "Remove legacy package attribute from AndroidManifest.xml as required by AGP 8.3.2.",
+      "title": "Upgrade Java Compatibility to Java 8",
+      "description": "Set sourceCompatibility and targetCompatibility to JavaVersion.VERSION_1_8.",
       "files": [
-        "app/src/main/AndroidManifest.xml"
+        "app/build.gradle"
       ],
       "status": "pending"
     },
     {
       "step": 3,
-      "title": "Align Gradle Application ID and Namespace",
-      "description": "Ensure namespace and applicationId match package com.kiranadukanmanager.app across build settings.",
+      "title": "Clean External Dependencies",
+      "description": "Remove unnecessary implementation dependencies to adhere to strict offline build environment rules.",
       "files": [
         "app/build.gradle"
       ],
@@ -29,59 +29,107 @@
     },
     {
       "step": 4,
-      "title": "Update Java Source Compatibility",
-      "description": "Upgrade Java source and target compatibility to Java 8.",
+      "title": "Validate Manifest Configuration",
+      "description": "Ensure AndroidManifest.xml uses clean activity declarations relative to application namespace.",
       "files": [
-        "app/build.gradle"
+        "app/src/main/AndroidManifest.xml"
       ],
       "status": "pending"
     },
     {
       "step": 5,
-      "title": "Verify Native Data Models and Local Storage",
-      "description": "Audit DataManager, KiranaItem, Customer, BillRecord, and KhataEntry models for JSON persistence.",
-      "files": [],
+      "title": "Verify Core Kirana Item Data Model",
+      "description": "Confirm KiranaItem entity correctly handles item prices, categories, stock, and JSON serialization.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/KiranaItem.java"
+      ],
       "status": "pending"
     },
     {
       "step": 6,
-      "title": "Validate POS Billing Counter Calculation Logic",
-      "description": "Check real-time cart subtotal, discount deductions, stock quantity updates, and payment mode handling.",
-      "files": [],
+      "title": "Verify Customer Ledger Data Model",
+      "description": "Check Customer entity for total Udhar outstanding tracking.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/Customer.java"
+      ],
       "status": "pending"
     },
     {
       "step": 7,
-      "title": "Check Stock Inventory Management",
-      "description": "Ensure low-stock triggers, item addition, editing, and stock count increments function properly.",
-      "files": [],
+      "title": "Verify Bill Record and POS Billing Manager",
+      "description": "Ensure BillRecord encapsulates net totals, discounts, item summaries, and payment modes.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/BillRecord.java"
+      ],
       "status": "pending"
     },
     {
       "step": 8,
-      "title": "Verify Udhar Khata Ledger Workflows",
-      "description": "Validate customer ledger calculations for Udhar additions and Jama payments.",
-      "files": [],
+      "title": "Validate Udhar Khata Transaction Entry Processing",
+      "description": "Verify KhataEntry model for tracking Udhar additions and Jama payments.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/KhataEntry.java"
+      ],
       "status": "pending"
     },
     {
       "step": 9,
-      "title": "Audit Dashboard Metrics and Statistics",
-      "description": "Verify local calculation routines for daily sales total, outstanding Udhar balance, and customer count.",
-      "files": [],
+      "title": "Audit Local Data Manager JSON Storage Methods",
+      "description": "Validate file read/write methods in DataManager for local JSON persistence.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/DataManager.java"
+      ],
       "status": "pending"
     },
     {
       "step": 10,
-      "title": "Verify XML Layout Entities and Theme Compliance",
-      "description": "Ensure all layout resources comply with Android standard Material theme definitions.",
-      "files": [],
+      "title": "Validate Main Dashboard Activity and Real-time Metrics Calculation",
+      "description": "Ensure dashboard computes total daily sales, low stock alerts, and customer counts locally.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/MainActivity.java"
+      ],
       "status": "pending"
     },
     {
       "step": 11,
+      "title": "Check POS Counter Billing UI Layout and Event Handling",
+      "description": "Audit item addition, stock deduction, subtotal calculation, discount processing, and payment mode switching.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 12,
+      "title": "Verify Inventory Activity and Stock Adjustment Controls",
+      "description": "Ensure stock increment/decrement buttons, search filter, and item addition dialog function properly.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/InventoryActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 13,
+      "title": "Audit Customer Ledger Detail Activity and Udhar Reminder SMS Intent",
+      "description": "Verify customer ledger entries list and SMS reminder intent trigger for outstanding balances.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/CustomerDetailActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 14,
+      "title": "Check Sales History Log and Receipt Dialog Visualization",
+      "description": "Verify receipt log rendering and detailed bill view dialog.",
+      "files": [
+        "app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java"
+      ],
+      "status": "pending"
+    },
+    {
+      "step": 15,
       "title": "Building Kirana Dukan Manager",
-      "description": "Compiling full offline Kirana Dukan Manager Android APK executable binary.",
+      "description": "Compiling full Kirana Dukan Manager Android APK executable binary.",
       "files": [],
       "status": "pending"
     }

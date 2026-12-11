@@ -20,8 +20,8 @@ ASTRETHOST BUILD ERROR LOG
 ==================================================
 App Name: Kirana Dukan Manager
 App ID: app_6b1b7e79a98c3
-Build ID: 48716836585
-Time: 2026-12-10 23:57:43
+Build ID: 48717651225
+Time: 2026-12-11 00:03:29
 ==================================================
 
 ==================================================
@@ -31,9 +31,9 @@ Method: File reference + extension + error keyword + context
 Context before match: 8 lines
 Context after match: 12 lines
 Maximum extracted characters: 30000
-Original log characters: 189913
-Extracted error characters: 29641
-File references detected: 265
+Original log characters: 205416
+Extracted error characters: 30061
+File references detected: 313
 ==================================================
 
 WHAT WENT WRONG / RELEVANT BUILD ERROR
@@ -45,7 +45,7 @@ token: ***
 
 Resolved Java 17.0.21+2 from tool-cache
 Setting Java 17.0.21+2 as the default
-(node:2198) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(node:2664) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 Creating toolchains.xml for JDK version 17 from temurin
 Writing to /home/runner/.m2/toolchains.xml
@@ -74,7 +74,7 @@ Pkg.Desc=Android SDK Command-line Tools
 
 Wrong version in preinstalled sdkmanager
 Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip
-[command]/usr/bin/unzip -o -q /home/runner/work/_temp/f3dcdcae-b5b5-4a7e-95b2-02baebd3a19b
+[command]/usr/bin/unzip -o -q /home/runner/work/_temp/ecc7e400-1224-496b-9548-2eb5f2cec219
 Accepting Android SDK licenses
 [command]/usr/local/lib/android/sdk/cmdline-tools/22.0/bin/sdkmanager --licenses
 WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Use Android CLI instead.
@@ -223,92 +223,100 @@ Warning: SDK processing. This version only understands SDK XML versions up to 3 
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
 > Task :app:parseReleaseLocalResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseArtProfile
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:processReleaseResources
+> Task :app:mergeExtDexRelease
 
-Incorrect package="com.kiranadukanmanager.app" found in source AndroidManifest.xml: /home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported.
-> Task :app:processReleaseMainManifest FAILED
-Recommendation: remove package="com.kiranadukanmanager.app" from the source AndroidManifest.xml: /home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/AndroidManifest.xml.
+> Task :app:compileReleaseJavaWithJavac FAILED
+warning: [options] source value 7 is obsolete and will be removed in a future release
+warning: [options] target value 7 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:63: error: package R does not exist
+setContentView(R.layout.activity_billing);
+^
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:67: error: package R does not exist
+20 actionable tasks: 20 executed
+spinnerItems = findViewById(R.id.spinnerItems);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:68: error: package R does not exist
+spinnerCustomer = findViewById(R.id.spinnerCustomer);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:69: error: package R does not exist
+etQuantity = findViewById(R.id.etQuantity);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:70: error: package R does not exist
+etDiscount = findViewById(R.id.etDiscount);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:71: error: package R does not exist
+containerCart = findViewById(R.id.containerCart);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:72: error: package R does not exist
+tvSubtotal = findViewById(R.id.tvSubtotal);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:73: error: package R does not exist
+tvNetTotal = findViewById(R.id.tvNetTotal);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:74: error: package R does not exist
+rgPaymentMode = findViewById(R.id.rgPaymentMode);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:75: error: package R does not exist
+layoutCustomerSelect = findViewById(R.id.layoutCustomerSelect);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:76: error: package R does not exist
+Button btnAddItem = findViewById(R.id.btnAddItem);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:77: error: package R does not exist
+Button btnCompleteBill = findViewById(R.id.btnCompleteBill);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:84: error: package R does not exist
+if (checkedId == R.id.rbUdhar) {
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/BillingActivity.java:260: error: package R does not exist
+boolean isUdhar = rgPaymentMode.getCheckedRadioButtonId() == R.id.rbUdhar;
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:29: error: package R does not exist
+setContentView(R.layout.activity_history);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:32: error: package R does not exist
+tvHistoryTotalSum = findViewById(R.id.tvHistoryTotalSum);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:33: error: package R does not exist
+listViewBills = findViewById(R.id.listViewBills);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:68: error: package R does not exist
+convertView = LayoutInflater.from(HistoryActivity.this).inflate(R.layout.item_bill, parent, false);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:73: error: package R does not exist
+TextView tvBillId = convertView.findViewById(R.id.tvBillId);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:74: error: package R does not exist
+TextView tvBillMode = convertView.findViewById(R.id.tvBillMode);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:75: error: package R does not exist
+TextView tvBillCustomer = convertView.findViewById(R.id.tvBillCustomer);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:76: error: package R does not exist
+TextView tvBillItems = convertView.findViewById(R.id.tvBillItems);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:77: error: package R does not exist
+TextView tvBillDate = convertView.findViewById(R.id.tvBillDate);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:78: error: package R does not exist
+TextView tvBillAmount = convertView.findViewById(R.id.tvBillAmount);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:88: error: package R does not exist
+tvBillMode.setBackgroundResource(R.drawable.bg_badge_red);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/HistoryActivity.java:92: error: package R does not exist
+tvBillMode.setBackgroundResource(R.drawable.bg_badge_green);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/CustomerKhataActivity.java:37: error: package R does not exist
+setContentView(R.layout.activity_customer_khata);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/CustomerKhataActivity.java:40: error: package R does not exist
+listViewCustomers = findViewById(R.id.listViewCustomers);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/CustomerKhataActivity.java:41: error: package R does not exist
+etSearchCustomer = findViewById(R.id.etSearchCustomer);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/CustomerKhataActivity.java:42: error: package R does not exist
+Button btnAddCustomer = findViewById(R.id.btnAddCustomer);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/CustomerKhataActivity.java:93: error: package R does not exist
+View view = LayoutInflater.from(this).inflate(R.layout.dialog_add_customer, null);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/CustomerKhataActivity.java:96: error: package R does not exist
+final EditText etName = view.findViewById(R.id.etCustDlgName);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/CustomerKhataActivity.java:97: error: package R does not exist
+final EditText etPhone = view.findViewById(R.id.etCustDlgPhone);
+/home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/java/com/kiranadukanmanager/app/CustomerKhataActivity.java:98: error: package R does not exist
+final EditText etBalance 
 
-FAILURE: Build failed with an exception.
+================ EXTRACTED LOG CONTINUED ================
 
-Execution failed for task ':app:processReleaseMainManifest'.
-> Incorrect package="com.kiranadukanmanager.app" found in source AndroidManifest.xml: /home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/AndroidManifest.xml.
-
-* Try:
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:processReleaseMainManifest'.
-at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:148)
-at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:282)
-at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:146)
-at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:134)
-at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
-at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
-at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
-at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
-at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
-at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
-at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
-at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
-at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
-at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
-at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
-at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
-at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
-at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
-at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
-at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:116)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
-at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
-at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
-at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
-at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
-at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
-at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
-at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
-at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
-at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
-at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
-at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
-at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
-at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
-at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
-at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
-at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
-at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
-at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
-at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
-at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: java.lang.RuntimeException: Incorrect package="com.kiranadukanmanager.app" found in source AndroidManifest.xml: /home/runner/work/astrethost/astrethost/native-apps/users/MB59za7hSGw6/app/src/main/AndroidManifest.xml.
-at com.android.manifmerger.ManifestMerger2.merge(ManifestMerger2.java:237)
-at com.android.manifmerger.ManifestMerger2$Invoker.merge(ManifestMerger2.java:2144)
-at com.android.build.gradle.internal.tasks.manifest.ManifestHelperKt.mergeManifests(ManifestHelper.kt:121)
-at com.android.build.gradle.internal.tasks.manifest.ManifestHelperKt.mergeManifests$default(ManifestHelper.kt:46)
-at com.android.build.gradle.tasks.ProcessApplicationManifest.doTaskAction(ProcessApplicationManifest.kt:178)
-at com.android.build.gradle.internal.tasks.NonIncrementalTask$taskAction$$inlined$recordTaskAction$1.invoke(BaseTask.kt:66)
-at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
-at com.android.build.gradle.internal.tasks.NonIncrementalTask.taskAction(NonIncrementalTask.kt:97)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
-at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+factory.IncrementalTaskAction.doExecute(IncrementalTaskAction.java:45)
 at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.execute(IncrementalTaskAction.java:26)
 at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
 at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:248)
 at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
@@ -362,7 +370,7 @@ at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:55
 at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:71)
 at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:45)
 at org.gradle.internal.execution.steps.SkipEmptyWorkStep.executeWithNonEmptySources(SkipEmptyWorkStep.java:177)
-at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:81)
+at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:86)
 at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:53)
 at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:32)
 at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:21)
@@ -385,9 +393,10 @@ at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:34
 at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
 at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:145)
 
-BUILD FAILED in 21s
-11 actionable tasks: 11 executed
+BUILD FAILED in 29s
 Process completed with exit code 1.
 
 [36;1mrm -f gradle-8.5-bin.zip[0m
 [36;1mrm -rf gradle-8.5[0m
+
+Post job cleanup.
